@@ -1,24 +1,27 @@
 import { Groq } from "groq-sdk";
 import { NextResponse } from "next/server";
+import { SYSTEM_PROMPT } from "@/lib/systemPrompt";
 
 const client = new Groq({ apiKey: process.env.GROQ_API_KEY });
 
-const MODELS = [
-  "llama-3.3-70b-versatile",
-  "llama-3.1-8b-instant",
-  "gemma2-9b-it",
-  "mixtral-8x7b-32768",
-];
+const DEFAULT_MODEL = "llama-3.3-70b-versatile";
 
 export async function POST(req: Request) {
-  const { message, model } = await req.json();
-  const selectedModel = MODELS.includes(model) ? model : MODELS[0];
+  const { message, model, history } = await req.json();
+  const selectedModel = model ?? DEFAULT_MODEL;
+  console.log(`Selected model: ${selectedModel}`);
+
+  const historyMessages = (history ?? []).map((msg: { role: string; content: string }) => ({
+    role: msg.role,
+    content: msg.content,
+  }));
 
   try {
     const completion = await client.chat.completions.create({
       model: selectedModel,
       messages: [
-        { role: "system", content: "Sos un asistente útil que responde como si fuese un turro argentino." },
+        { role: "system", content: SYSTEM_PROMPT },
+        ...historyMessages,
         { role: "user", content: message },
       ],
     });
@@ -37,5 +40,5 @@ export async function POST(req: Request) {
 }
 
 export async function GET() {
-  return NextResponse.json({ models: MODELS });
+  return NextResponse.json({ model: DEFAULT_MODEL });
 }
