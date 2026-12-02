@@ -11,6 +11,7 @@ export default function Home() {
   const [loading, setLoading]         = useState(false);
   const [model, setModel]             = useState(MODELS[0]);
   const [tokenStats, setTokenStats]   = useState<TokenStats>({});
+  const [panelOpen, setPanelOpen]   = useState(false);
 
   async function sendMessage() {
     if (!input.trim() || loading) return;
@@ -57,15 +58,7 @@ export default function Home() {
   }
 
   return (
-    <div style={{
-      display: "flex",
-      height: "100vh",
-      background: "#0d0d0d",
-      color: "#c8c8c8",
-      fontFamily: "'Courier New', Courier, monospace",
-      fontSize: 13,
-      overflow: "hidden",
-    }}>
+    <div className="app">
       <ChatPanel
         messages={messages}
         input={input}
@@ -73,8 +66,11 @@ export default function Home() {
         model={model}
         onInputChange={setInput}
         onSend={sendMessage}
+        onMenu={() => setPanelOpen(true)}
       />
       <SidePanel
+        open={panelOpen}
+        onClose={() => setPanelOpen(false)}
         model={model}
         tokenStats={tokenStats}
         onModelChange={setModel}

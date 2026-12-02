@@ -7,20 +7,15 @@ type Props = {
   tokenStats: TokenStats;
   onModelChange: (model: string) => void;
   onClear: () => void;
+  open: boolean;
+  onClose: () => void;
 };
 
-export default function SidePanel({ model, tokenStats, onModelChange, onClear }: Props) {
+export default function SidePanel({ model, tokenStats, onModelChange, onClear, open, onClose }: Props) {
   return (
-    <div style={{
-      width: 260,
-      flexShrink: 0,
-      display: "flex",
-      flexDirection: "column",
-      padding: "20px 16px",
-      gap: 28,
-      overflowY: "auto",
-    }}>
-      <ModelSelector model={model} onModelChange={onModelChange} />
+    <div className={`side-panel${open ? " open" : ""}`}>
+      <button className="side-close" onClick={onClose}>[cerrar]</button>
+      <ModelSelector model={model} onModelChange={m => { onModelChange(m); onClose(); }} />
       <TokenStatsPanel tokenStats={tokenStats} />
 
       <div>

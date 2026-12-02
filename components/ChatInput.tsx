@@ -11,7 +11,7 @@ export default function ChatInput({ value, loading, onChange, onSend }: Props) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   return (
-    <div style={{
+    <div className="chat-input" style={{
       borderTop: "1px solid #222",
       padding: "14px 20px",
       flexShrink: 0,

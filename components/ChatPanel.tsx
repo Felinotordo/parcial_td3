@@ -9,25 +9,15 @@ type Props = {
   model: string;
   onInputChange: (val: string) => void;
   onSend: () => void;
+  onMenu: () => void;
 };
 
-export default function ChatPanel({ messages, input, loading, model, onInputChange, onSend }: Props) {
+export default function ChatPanel({ messages, input, loading, model, onInputChange, onSend, onMenu }: Props) {
   return (
-    <div style={{
-      flex: 1,
-      display: "flex",
-      flexDirection: "column",
-      borderRight: "1px solid #222",
-      minWidth: 0,
-    }}>
-      <div style={{
-        padding: "14px 20px",
-        borderBottom: "1px solid #222",
-        color: "#4af",
-        fontSize: 11,
-        flexShrink: 0,
-      }}>
-        // técnicas digitales III — agente FIR/IIR · utn frp 2026
+    <div className="chat-panel">
+      <div className="chat-header">
+        <span className="chat-header-title">// técnicas digitales III — agente FIR/IIR · utn frp 2026</span>
+        <button className="menu-btn" onClick={onMenu}>[opciones]</button>
       </div>
 
       <MessageList messages={messages} loading={loading} model={model} />

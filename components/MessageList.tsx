@@ -15,14 +15,7 @@ export default function MessageList({ messages, loading, model }: Props) {
   }, [messages, loading]);
 
   return (
-    <div style={{
-      flex: 1,
-      overflowY: "auto",
-      padding: "20px",
-      display: "flex",
-      flexDirection: "column",
-      gap: 20,
-    }}>
+    <div className="msg-list" style={{ flex: 1, overflowY: "auto", padding: "20px", display: "flex", flexDirection: "column", gap: 20 }}>
       {messages.length === 0 && (
         <div style={{ color: "#333", fontSize: 12, marginTop: 8 }}>
           <div>// escribí una consulta para empezar.</div>
@@ -43,7 +36,7 @@ export default function MessageList({ messages, loading, model }: Props) {
               : `[agente]${msg.model ? ` · ${msg.model}` : ""}${msg.tokens ? ` · ${msg.tokens} tokens` : ""}`
             }
           </div>
-          <div style={{
+          <div className="msg-body" style={{
             background: msg.role === "user" ? "#1a1a1a" : "#111",
             border: `1px solid ${msg.role === "user" ? "#2a2a2a" : "#1e2e1e"}`,
             padding: "10px 14px",
