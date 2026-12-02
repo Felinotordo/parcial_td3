@@ -5,13 +5,14 @@ import TokenStatsPanel from "./TokenStats";
 type Props = {
   model: string;
   tokenStats: TokenStats;
+  open: boolean;
   onModelChange: (model: string) => void;
   onClear: () => void;
 };
 
-export default function SidePanel({ model, tokenStats, onModelChange, onClear }: Props) {
+export default function SidePanel({ model, tokenStats, open, onModelChange, onClear }: Props) {
   return (
-    <div style={{
+    <div className={`side-panel${open ? " open" : ""}`} style={{
       width: 260,
       flexShrink: 0,
       display: "flex",
@@ -36,7 +37,7 @@ export default function SidePanel({ model, tokenStats, onModelChange, onClear }:
             padding: "4px 10px",
           }}
         >
-          [limpiar chat]
+          [clear chat]
         </button>
       </div>
     </div>

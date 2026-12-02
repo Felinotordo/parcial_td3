@@ -4,7 +4,7 @@ import { SYSTEM_PROMPT } from "@/lib/systemPrompt";
 
 const client = new Groq({ apiKey: process.env.GROQ_API_KEY });
 
-const DEFAULT_MODEL = "llama-3.3-70b-versatile";
+const DEFAULT_MODEL = "openai/gpt-oss-120b";
 
 export async function POST(req: Request) {
   const { message, model, history } = await req.json();

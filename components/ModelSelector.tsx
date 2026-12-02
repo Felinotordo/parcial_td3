@@ -8,7 +8,7 @@ type Props = {
 export default function ModelSelector({ model, onModelChange }: Props) {
   return (
     <div>
-      <div style={{ color: "#4af", fontSize: 10, marginBottom: 12 }}>[modelo activo]</div>
+      <div style={{ color: "#4af", fontSize: 10, marginBottom: 12 }}>[active model]</div>
       <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         {MODELS.map(m => (
           <button

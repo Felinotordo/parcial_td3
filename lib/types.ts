@@ -5,4 +5,5 @@ export type Message = {
   tokens?: number;
 };
 
-export type TokenStats = Record<string, number>;
+// Registro de uso por modelo: timestamp (ms) + tokens totales de cada request.
+export type TokenStats = Record<string, { t: number; n: number }[]>;

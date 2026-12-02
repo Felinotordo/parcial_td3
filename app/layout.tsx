@@ -13,8 +13,22 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Parcial TD3",
-  description: "un chatbot para la materia de TD3",
+  title: "FIR vs IIR Advisor",
+  description:
+    "AI agent that recommends an FIR or IIR digital filter for microcontrollers (Arduino, ESP32, STM32) from your design constraints. Replies in English or Spanish.",
+  openGraph: {
+    title: "FIR vs IIR Advisor",
+    description:
+      "Describe your constraints (fs, memory, compute, phase, noise, latency) and get a justified FIR/IIR recommendation.",
+    type: "website",
+    locale: "en_US",
+    alternateLocale: ["es_AR"],
+  },
+  twitter: {
+    card: "summary",
+    title: "FIR vs IIR Advisor",
+    description: "AI agent that recommends FIR or IIR filters for microcontrollers.",
+  },
 };
 
 export default function RootLayout({

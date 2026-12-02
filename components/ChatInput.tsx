@@ -11,13 +11,14 @@ export default function ChatInput({ value, loading, onChange, onSend }: Props) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   return (
-    <div style={{
+    <div className="pad" style={{
       borderTop: "1px solid #222",
       padding: "14px 20px",
       flexShrink: 0,
     }}>
       <textarea
         ref={textareaRef}
+        className="chat-textarea"
         rows={3}
         value={value}
         onChange={e => onChange(e.target.value)}
@@ -27,7 +28,7 @@ export default function ChatInput({ value, loading, onChange, onSend }: Props) {
             onSend();
           }
         }}
-        placeholder="// escribí tu consulta... (shift+enter para nueva línea)"
+        placeholder="// type your question... (shift+enter for a new line)"
         style={{
           width: "100%",
           background: "#1a1a1a",
@@ -43,7 +44,7 @@ export default function ChatInput({ value, loading, onChange, onSend }: Props) {
         }}
       />
       <div style={{ display: "flex", justifyContent: "space-between", marginTop: 8, alignItems: "center" }}>
-        <span style={{ fontSize: 10, color: "#333" }}>shift+enter para nueva línea</span>
+        <span style={{ fontSize: 10, color: "#333" }}>shift+enter for a new line</span>
         <button
           onClick={onSend}
           disabled={loading}
@@ -57,7 +58,7 @@ export default function ChatInput({ value, loading, onChange, onSend }: Props) {
             padding: "4px 14px",
           }}
         >
-          {loading ? "// ..." : "[enviar]"}
+          {loading ? "// ..." : "[send]"}
         </button>
       </div>
     </div>

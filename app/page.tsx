@@ -11,10 +11,11 @@ export default function Home() {
   const [loading, setLoading]         = useState(false);
   const [model, setModel]             = useState(MODELS[0]);
   const [tokenStats, setTokenStats]   = useState<TokenStats>({});
+  const [panelOpen, setPanelOpen]     = useState(false);
 
-  async function sendMessage() {
-    if (!input.trim() || loading) return;
-    const userMsg = input.trim();
+  async function sendMessage(text?: string) {
+    const userMsg = (text ?? input).trim();
+    if (!userMsg || loading) return;
     setInput("");
     setMessages(prev => [...prev, { role: "user", content: userMsg }]);
     setLoading(true);
@@ -31,7 +32,7 @@ export default function Home() {
       if (data.error === "rate_limit") {
         setMessages(prev => [...prev, {
           role: "assistant",
-          content: `// rate limit alcanzado en ${data.model}. cambiá de modelo.`,
+          content: `// rate limit reached on ${data.model}. switch model or wait a minute.`,
         }]);
       } else {
         const tokensUsed = data.usage?.total_tokens ?? 0;
@@ -43,13 +44,13 @@ export default function Home() {
         }]);
         setTokenStats(prev => ({
           ...prev,
-          [data.model_used]: (prev[data.model_used] ?? 0) + tokensUsed,
+          [data.model_used]: [...(prev[data.model_used] ?? []), { t: Date.now(), n: tokensUsed }],
         }));
       }
     } catch {
       setMessages(prev => [...prev, {
         role: "assistant",
-        content: "// error de red.",
+        content: "// network error.",
       }]);
     }
 
@@ -57,7 +58,7 @@ export default function Home() {
   }
 
   return (
-    <div style={{
+    <div className="app-root" style={{
       display: "flex",
       height: "100vh",
       background: "#0d0d0d",
@@ -72,9 +73,14 @@ export default function Home() {
         loading={loading}
         model={model}
         onInputChange={setInput}
-        onSend={sendMessage}
+        onSend={() => sendMessage()}
+        onExample={sendMessage}
       />
+      <button className="panel-toggle" onClick={() => setPanelOpen(o => !o)}>
+        {panelOpen ? "[hide panel]" : "[model / tokens]"}
+      </button>
       <SidePanel
+        open={panelOpen}
         model={model}
         tokenStats={tokenStats}
         onModelChange={setModel}

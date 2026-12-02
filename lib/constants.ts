@@ -1,13 +1,14 @@
+// Modelos de chat disponibles en GroqCloud (https://console.groq.com/docs/models).
 export const MODELS = [
-  "llama-3.3-70b-versatile",
-  "llama-3.1-8b-instant",
-  "qwen/qwen3-32b",
-  "meta-llama/llama-prompt-guard-2-86m",
+  "openai/gpt-oss-120b",
+  "openai/gpt-oss-20b",
+  "qwen/qwen3.8-27b",
 ];
 
-export const MODEL_LIMITS: Record<string, number> = {
-  "llama-3.3-70b-versatile": 6000,
-  "llama-3.1-8b-instant":    6000,
-  "qwen/qwen3-32b":          6000,
-  "meta-llama/llama-prompt-guard-2-86m":      5000,
+// Límites del plan Free (https://console.groq.com/docs/rate-limits):
+// TPM = tokens por minuto, TPD = tokens por día, RPM = requests por minuto.
+export const MODEL_LIMITS: Record<string, { tpm: number; tpd: number; rpm: number }> = {
+  "openai/gpt-oss-120b": { tpm: 8000, tpd: 200_000, rpm: 30 },
+  "openai/gpt-oss-20b":  { tpm: 8000, tpd: 200_000, rpm: 30 },
+  "qwen/qwen3.8-27b":    { tpm: 8000, tpd: 200_000, rpm: 30 },
 };
