@@ -35,7 +35,8 @@ export async function POST(req: Request) {
     if (error?.status === 429) {
       return NextResponse.json({ error: "rate_limit", model: selectedModel }, { status: 429 });
     }
-    return NextResponse.json({ error: String(error) }, { status: 500 });
+    console.error("Groq error:", error);
+    return NextResponse.json({ error: "upstream_error" }, { status: error?.status === 401 ? 500 : 502 });
   }
 }
 

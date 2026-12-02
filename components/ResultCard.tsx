@@ -4,6 +4,7 @@ const CONF_PCT: Record<string, number> = {
 
 // Extrae "RECOMMENDATION: FIR|IIR" y el nivel de confianza del formato obligatorio del prompt.
 export function parseResult(text: string) {
+  if (typeof text !== "string") return null;
   const rec = text.match(/(?:RECOMMENDATION|RECOMENDACI[ÓO]N)[^A-Za-z]*(FIR|IIR)\b/i);
   if (!rec) return null;
   const conf = text.match(/(?:CONFIDENCE LEVEL|NIVEL DE CONFIANZA)[^A-Za-z]*(high|medium|low|alto|medio|bajo)[^\n]*?(\d{1,3})\s*%/i)

@@ -34,6 +34,11 @@ export default function Home() {
           role: "assistant",
           content: `// rate limit reached on ${data.model}. switch model or wait a minute.`,
         }]);
+      } else if (!res.ok || typeof data.response !== "string") {
+        setMessages(prev => [...prev, {
+          role: "assistant",
+          content: "// the server couldn't answer right now. please try again in a moment.",
+        }]);
       } else {
         const tokensUsed = data.usage?.total_tokens ?? 0;
         setMessages(prev => [...prev, {
